@@ -22,12 +22,19 @@
             <span>Login</span>
           </button>
           <div id="user-info" class="hidden">
+            <button id="manage-announcements-button" class="icon-button hidden" aria-label="Manage announcements">
+              <span>Announcements</span>
+            </button>
             <span id="display-name"></span>
             <button id="logout-button">Logout</button>
           </div>
         </div>
       </div>
     </header>
+
+    <section id="announcements-strip" class="announcements-strip" aria-live="polite" aria-label="School announcements">
+      <div class="announcements-empty">No active announcements right now.</div>
+    </section>
 
     <main>
       <section id="activities-container">
@@ -134,9 +141,40 @@
       </div>
     </div>
 
+    <!-- Announcement Management Modal -->
+    <div id="announcement-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="announcement-modal-title">
+      <div class="modal-content announcement-modal-content">
+        <span class="close-announcement-modal" aria-label="Close announcement manager">&times;</span>
+        <h3 id="announcement-modal-title">Manage Announcements</h3>
+        <p class="announcement-subtitle">Create, update, and remove messages shown to families and students.</p>
+
+        <form id="announcement-form" class="announcement-form">
+          <input type="hidden" id="announcement-id" value="" />
+          <div class="form-group">
+            <label for="announcement-message">Message</label>
+            <textarea id="announcement-message" rows="3" required maxlength="500" placeholder="Share an important update..."></textarea>
+          </div>
+          <div class="announcement-date-row">
+            <div class="form-group">
+              <label for="announcement-start-date">Start date (optional)</label>
+              <input type="date" id="announcement-start-date" />
+            </div>
+            <div class="form-group">
+              <label for="announcement-expiration-date">Expiration date</label>
+              <input type="date" id="announcement-expiration-date" required />
+            </div>
+          </div>
+          <div class="announcement-form-actions">
+            <button type="submit" id="announcement-save-button">Save announcement</button>
+            <button type="button" id="announcement-cancel-edit" class="secondary-action hidden">Cancel edit</button>
+          </div>
+        </form>
+
+        <div id="announcement-admin-message" class="hidden message"></div>
+        <div id="announcements-admin-list" class="announcements-admin-list"></div>
+      </div>
+    </div>
+
     <script src="app.js"></script>
   </body>
-  <div class="announcement-banner">
-  📢 Activity registration is open until the end of the month. Don't lose your spot!
-</div>
 </html>

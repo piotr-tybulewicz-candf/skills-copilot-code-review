@@ -10,6 +10,7 @@ client = MongoClient('mongodb://localhost:27017/')
 db = client['mergington_high']
 activities_collection = db['activities']
 teachers_collection = db['teachers']
+announcements_collection = db['announcements']
 
 # Methods
 
@@ -49,6 +50,17 @@ def init_database():
         for teacher in initial_teachers:
             teachers_collection.insert_one(
                 {"_id": teacher["username"], **teacher})
+
+    # Initialize announcements if empty
+    if announcements_collection.count_documents({}) == 0:
+        for announcement in initial_announcements:
+            announcements_collection.insert_one({
+                "_id": announcement["id"],
+                "message": announcement["message"],
+                "start_date": announcement.get("start_date"),
+                "expiration_date": announcement["expiration_date"],
+                "created_at": announcement["created_at"]
+            })
 
 
 # Initial database if empty
@@ -205,5 +217,15 @@ initial_teachers = [
         "display_name": "Principal Martinez",
         "password": hash_password("admin789"),
         "role": "admin"
+    }
+]
+
+initial_announcements = [
+    {
+        "id": "welcome-registration-window",
+        "message": "Activity registration is now open. Review each club schedule and register students before seats fill up.",
+        "start_date": "2026-07-01",
+        "expiration_date": "2026-12-31",
+        "created_at": "2026-07-01T08:00:00"
     }
 ]
